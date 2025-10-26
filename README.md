@@ -1,36 +1,41 @@
-# 🧪 Prova Técnica Tagplus - QA (Parte 2 - Front-End)
+# 🧪 Prova Técnica Tagplus - QA (Parte 1 - API)
 
-Este repositório contém a segunda parte da prova técnica para a vaga de **Analista de QA Júnior**, referente à automação de **testes de interface (E2E)** utilizando **Playwright** no site [SauceDemo](https://www.saucedemo.com/).
+Este repositório contém a **primeira parte** da prova técnica para a vaga de **Analista de QA Júnior**, referente à automação de **testes de API REST** utilizando **Playwright** no site [GoRest](https://gorest.co.in/).
 
 ---
 
 ## 🎯 Objetivo
 
 Avaliar a capacidade de:
-- Criar testes automatizados de interface simulando ações reais de um usuário.
+- Criar testes automatizados para APIs REST.
 - Escrever código limpo, organizado e com boas práticas.
-- Validar fluxos críticos de login, carrinho e finalização de compra.
+- Validar corretamente respostas, status code e estrutura dos dados.
+- Garantir que o CRUD de cada endpoint esteja funcionando conforme o esperado.
 - Entregar uma automação funcional, legível e bem estruturada.
 
 ---
 
-## 🧩 Cenários Automatizados
+## 🧩 Endpoints e Verbas Testadas
 
-### 🔐 Login
-- Login com sucesso utilizando credenciais válidas.  
-- Tentativas de login com usuário e senha incorretos.  
-- Validação de mensagens de erro para campos obrigatórios vazios.  
+Os testes cobrem os seguintes endpoints da API pública **GoRest**:
 
-### 🛒 Carrinho de Compras
-- Adicionar múltiplos produtos ao carrinho.  
-- Remover produtos (fixos e aleatórios) do carrinho.  
-- Validar a quantidade correta de itens restantes após remoção.  
+### 👤 `/users`
+- `POST` → Criação de novo usuário.
+- `GET` → Listagem de usuários.
+- `PUT` → Atualização de usuário existente.
+- `DELETE` → Exclusão de usuário.
 
-### 💳 Finalização de Compra
-- Verificação de mensagens de erro em campos obrigatórios (nome, sobrenome, CEP).  
-- Finalização completa da compra com múltiplos produtos.  
-- Validação da mensagem de confirmação:  
-  > “Thank you for your order!”
+### 📝 `/posts`
+- `POST` → Criação de novo post vinculado a um usuário.
+- `GET` → Listagem de posts.
+- `PUT` → Atualização de um post existente.
+- `DELETE` → Exclusão de post.
+
+### 💬 `/comments`
+- `POST` → Criação de novo comentário vinculado a um post.
+- `GET` → Listagem de comentários.
+- `PUT` → Atualização de comentário existente.
+- `DELETE` → Exclusão de comentário.
 
 ---
 
@@ -38,33 +43,51 @@ Avaliar a capacidade de:
 
 - [Node.js](https://nodejs.org/)
 - [TypeScript](https://www.typescriptlang.org/)
-- [Playwright](https://playwright.dev/)
-- [CSS Escape](https://www.npmjs.com/package/css.escape)
+- [Playwright](https://playwright.dev/docs/api-testing)
+- [Faker.js](https://fakerjs.dev/) – geração de dados dinâmicos para os testes
+- [dotenv](https://www.npmjs.com/package/dotenv) – leitura de variáveis de ambiente
 
 ---
 
 ## ⚙️ Estrutura do Projeto
 
 ```plaintext
-📂 qa-junior-playwright-frontend
+📂 qa-junior-playwright-api
 ├── 📁 tests
-│ └── front.spec.ts # Testes E2E do SauceDemo
-├── 📄 move-videos.ts # Script para mover vídeos conforme resultado dos testes
-├── 📄 playwright.config.ts # Configuração geral e browsers
-├── 📄 tsconfig.json # Configuração do TypeScript
-├── 📄 package.json # Dependências e scripts NPM
-└── 📄 global.d.ts # Tipagem para css.escape
+│   ├── users.spec.ts      # Testes CRUD do endpoint /users
+│   ├── posts.spec.ts      # Testes CRUD do endpoint /posts
+│   └── comments.spec.ts   # Testes CRUD do endpoint /comments
+├── 📄 playwright.config.ts # Configuração geral do Playwright
+├── 📄 package.json         # Dependências e scripts NPM
+├── 📄 tsconfig.json        # Configuração do TypeScript
+└── 📄 .env.example         # Exemplo de variável de ambiente com token
 ```
 
-------------------------------------------------------------------------
+---
+
+## 🔑 Variáveis de Ambiente
+
+O arquivo `.env` deve conter o **token de autenticação** para uso da API GoRest.
+
+### 📄 Exemplo `.env`
+
+```bash
+token=seu_token_pessoal_gorest_aqui
+```
+
+> 💡 O token pode ser gerado gratuitamente em [https://gorest.co.in/consumer/login](https://gorest.co.in/consumer/login)
+
+---
 
 ## 🚀 Instalação e Execução
 
 ### 🔧 Pré-requisitos
 
-- Node.js **v18+** (Necessário configurar Node.js em variavél de ambiente em PATH``C:\Program Files\nodejs\``)
+- Node.js **v18+**
 - npm (instalado junto com Node.js)
-- Conexão com a internet (para acessar [https://www.saucedemo.com/](https://www.saucedemo.com/))
+- Token válido do GoRest configurado no arquivo `.env`
+
+---
 
 ### 📦 Instalar Dependências
 
@@ -72,114 +95,120 @@ Avaliar a capacidade de:
 npm install
 ```
 
-▶️ Como Executar os Testes
+---
 
--    Executar todos os testes E2E
+### ▶️ Executar os Testes
+
+- Executar todos os testes de API:
 ```bash
 npx playwright test
 ```
 
--    Executar com visualização do navegador
+- Executar apenas o conjunto de testes de usuários:
+```bash
+npx playwright test tests/users.spec.ts
+```
+
+- Executar com visualização detalhada e logs:
 ```bash
 npx playwright test --headed
 ```
 
--    Executar apenas o conjunto de testes front-end
-```bash
-npx playwright test tests/front.spec.ts
-```
-
--    Exibir relatório HTML após execução
+- Gerar e abrir o relatório HTML:
 ```bash
 npx playwright show-report
 ```
 
-------------------------------------------------------------------------
+---
 
-## 🧩 Configurações Principais
+## 🧩 Estrutura e Boas Práticas Aplicadas
 
-### 🎬 Gravação de Vídeos
+- **Validação de status code:**  
+  Cada requisição é validada por meio da função auxiliar `assertOkResponse()`, que verifica `response.ok()` e lança exceções automaticamente em caso de falha.
 
-Os vídeos de execução são gravados automaticamente e organizados após o término dos testes:
+- **Geração dinâmica de dados:**  
+  Utilização da biblioteca `faker` para criar nomes, e-mails e textos únicos a cada execução, evitando duplicidades no GoRest.
 
--   test-results/videos/success → vídeos de testes aprovados
--   test-results/videos/error → vídeos de testes com falha
+- **Código modular e limpo:**  
+  Cada endpoint foi separado em seu próprio arquivo (`users`, `posts`, `comments`), mantendo a organização e reuso de funções auxiliares.
 
-O script move-videos.ts realiza essa movimentação automaticamente após o término da suíte de testes.
+- **Boas práticas de nomenclatura:**  
+  Testes nomeados de forma descritiva (`POST - Criar usuário`, `PUT - Atualizar post`, etc).
 
-### 🌍 Navegadores Testados
+- **Uso de dotenv:**  
+  Garantia de segurança e flexibilidade no uso de tokens de autenticação.
 
-A configuração executa os testes em múltiplos navegadores e dispositivos:
-
--   Google Chrome
--   Microsoft Edge
--   Firefox
--   Mobile Chrome (Pixel 5)
--   Mobile Safari (iPhone 12)
-
-### ⚡ Reporter e Trace
-
--   eporter: HTML
--   Trace: on-first-retry
--   Vídeos: gravados em 1280x720
-
-------------------------------------------------------------------------
+---
 
 ## 🧾 Scripts Disponíveis
 
-```plaintext
+```json
 "scripts": {
-  "test:ui": "playwright test tests/ui",
-  "test:uije": "playwright test tests/ui --reporter=junit",
-  "test:api": "playwright test tests/api"
+  "test:api": "playwright test tests",
+  "test:users": "playwright test tests/users.spec.ts",
+  "test:posts": "playwright test tests/posts.spec.ts",
+  "test:comments": "playwright test tests/comments.spec.ts"
 }
 ```
 
-------------------------------------------------------------------------
+---
 
-## 🧠 Observações
+## 🌍 Ambiente de Teste
 
--   Os nomes dos testes não devem conter caracteres especiais.\
--   Caso haja testes sem vídeo, o script simplesmente ignora.\
--   Pode ser adaptado para armazenar vídeos em servidores de relatórios ou buckets S3.
+- Base URL: `https://gorest.co.in/public/v2`
+- Autenticação: **Bearer Token**
+- Conteúdo das requisições: **JSON**
+- Cabeçalhos padrão:
+  ```json
+  {
+    "Authorization": "Bearer {token}",
+    "Content-Type": "application/json"
+  }
+  ```
 
-💡 O comando principal para execução é:
+---
 
+## 📸 Relatórios e Evidências
+
+Durante a execução, o Playwright gera automaticamente:
+
+- 📁 `playwright-report` – relatório HTML interativo  
+- 📁 `test-results` – traces e logs de execução  
+- 📁 `videos` (opcional, se configurado no `playwright.config.ts`)  
+
+Abra o relatório com:
 ```bash
-npx playwright test
+npx playwright show-report
 ```
 
-✅ Boas Práticas Aplicadas
+---
 
--   Reutilização de código: funções modulares como realizarLogin, adicionarProduto e removerProduto.
--   Código limpo e legível, com comentários explicativos e consistência de nomenclatura.
--   Validações robustas de mensagens, elementos e quantidade de produtos.
--   Tratamento de exceções, incluindo test.skip automático quando o site estiver indisponível.
--   Execução paralela e cross-browser configurada no playwright.config.ts.
+## 👤 Autor
 
-📸 Relatórios e Evidências
+**Rodrigo Barbosa**  
+💼 Analista de QA | Automação de Testes API e E2E  
+📍 Minas Gerais - Brasil  
 
-Durante a execução, o Playwright gera:
+---
 
--   Vídeos da execução dos testes (test-results/videos).
--   Relatório HTML interativo (executar com npx playwright show-report).
--   Logs e traces para depuração detalhada de falhas.
+## 📅 Prazo e Entrega
 
-👤 Autor
+- **Prazo:** 3 dias corridos após o recebimento do teste.  
+- **Parte:** 1️⃣ Testes de API – GoRest.  
+- **Repositório:** [qa-junior-playwright-api](https://github.com/r04r970/qa-junior-playwright-api.git)
 
-Rodrigo Barbosa
-💼 Analista de QA | Automação de Testes E2E e API
-📍 Minas Gerais - Brasil
+---
 
-📅 Prazo e Entrega
+## ⚠️ Importante
 
--   3 dias corrigidos depois da entrega do teste.
--   2 parte (Front-End - SauceDemo).
--   Repositório: [qa-junior-playwright-frontend](https://github.com/r04r970/qa-junior-playwright-frontend.git).
+O código foi desenvolvido de forma totalmente **autoral**, sem uso de ferramentas de geração automática de código.  
+Atende às diretrizes de ética profissional e à **Lei nº 9.610/98 (Direitos Autorais)**.
 
-Execução: ```npx playwright test ```
+---
 
-⚠️ Importante
+## ✅ Resumo Final
 
-O código foi desenvolvido de forma totalmente autoral, sem uso de ferramentas de geração automática de código.
-Atende às diretrizes de ética profissional e à Lei nº 9.610/98 (Direitos Autorais).
+- Testes completos dos endpoints `/users`, `/posts` e `/comments`.  
+- Validação de CRUD, status code e estrutura dos dados.  
+- Código modular, limpo e de fácil manutenção.  
+- Execução automatizada via Playwright e geração de relatório HTML interativo.
